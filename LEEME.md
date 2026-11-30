@@ -8,9 +8,7 @@
 
 **Datos:** carpeta FarmaControl/datos-locales dentro de la carpeta personal del usuario. Solo una instancia por carpeta. Cierra la aplicación antes de respaldar los archivos. Los datos de muestra son ficticios y se guardan como las demás operaciones. Esta versión académica usa un producto por venta, permite repartirlo entre lotes y no emite facturas fiscales. La confirmación de receta registra la revisión del operador, no verifica un documento clínico.
 
-**Git:** el archivo FarmaControl.bundle en la raíz del ZIP contiene el historial completo. Para continuar con el historial, desde la carpeta que contiene el bundle ejecuta:
-    git clone -b main FarmaControl.bundle FarmaControl-equipo
-Después importa el subdirectorio FarmaControl de esa copia en Eclipse. Para sincronizar con un repositorio vacío del equipo, sustituye el remoto local del bundle con git remote set-url origin URL_DEL_REPOSITORIO y luego git push -u origin main. El repositorio remoto y las dos revisiones del equipo no están creados por esta entrega.
+**Git:** repositorio del equipo: https://github.com/sisaa5436-arch/FarmaControl. Para trabajar con los demás integrantes, clona este repositorio. El archivo FarmaControl.bundle conserva el historial local anterior a la publicación. El README relaciona sus identificadores con los de GitHub.
 
 **Pruebas:** calidad/Pruebas.java no es necesario para ejecutar la aplicación. Para repetir las pruebas en Windows, Linux o macOS con JDK 17+, desde la carpeta que contiene FarmaControl y calidad crea una carpeta vacía build y ejecuta:
     javac -encoding UTF-8 -d build -sourcepath FarmaControl/src calidad/Pruebas.java
