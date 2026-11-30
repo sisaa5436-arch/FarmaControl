@@ -27,6 +27,16 @@ public final class PanelFarmacia extends JPanel {
         marca.setForeground(new Color(18,93,86)); cab.add(marca,BorderLayout.WEST);
         JPanel acciones=new JPanel(new FlowLayout(FlowLayout.RIGHT));
         acciones.add(new JLabel(farmacia.admin()?"Administrador":"Vendedor"));
+        if (farmacia.admin() && farmacia.productos().isEmpty() && farmacia.clientes().isEmpty() && farmacia.proveedores().isEmpty()) {
+            JButton demo = new JButton("Cargar ejemplo");
+            demo.addActionListener(e -> {
+                if(JOptionPane.showConfirmDialog(this,"¿Agregar dos productos, lotes y contactos ficticios?",
+                        "Datos de práctica",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION) return;
+                try { farmacia.cargarEjemplo(); refrescar(); demo.setVisible(false); }
+                catch(Exception ex) { JOptionPane.showMessageDialog(this,error(ex)); }
+            });
+            acciones.add(demo);
+        }
         JButton cerrar=new JButton("Cerrar sesión"); cerrar.addActionListener(e->salir.run()); acciones.add(cerrar);
         cab.add(acciones,BorderLayout.EAST); add(cab,BorderLayout.NORTH); add(tabs,BorderLayout.CENTER);
         pestaña("Inventario","Unidades disponibles para venta; los lotes vencidos quedan excluidos.",

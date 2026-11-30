@@ -57,9 +57,30 @@ public final class Farmacia implements AutoCloseable {
         for (String c : campos) if (c == null || c.chars().anyMatch(Character::isISOControl))
             throw new IllegalArgumentException("No se admiten campos nulos, saltos ni tabuladores.");
         List<String> nuevo = new ArrayList<>(diario); nuevo.add(String.join("\t",campos));
+        guardarDiario(nuevo);
+    }
+    private void guardarDiario(List<String> nuevo) throws IOException {
         Inventario candidato = reconstruir(nuevo);
         archivos.escribir(DATOS,nuevo);
         diario = nuevo; estado = candidato;
+    }
+    /** Datos ficticios y fechas relativas, solo al comenzar con un inventario vacío. */
+    public void cargarEjemplo() throws IOException {
+        permiso(true);
+        if (diario.size() != 1) throw new IllegalStateException("El ejemplo solo se carga con la farmacia vacía.");
+        LocalDate d = hoy();
+        List<String> nuevo = new ArrayList<>(diario);
+        nuevo.addAll(List.of(
+            String.join("\t","PRODUCTO","G01","Gasas de práctica","PRIMEROS_AUXILIOS","2.50","3","false"),
+            String.join("\t","PRODUCTO","R01","Producto simulado R","MEDICAMENTO","1.00","1","true"),
+            String.join("\t","CLIENTE","C01","Cliente de muestra"),
+            String.join("\t","PROVEEDOR","P01","Proveedor de muestra"),
+            String.join("\t","LOTE",d.toString(),"G01","TARDIO",d.plusDays(60).toString(),"5"),
+            String.join("\t","LOTE",d.toString(),"G01","CERCANO",d.plusDays(7).toString(),"2"),
+            String.join("\t","LOTE",d.toString(),"G01","VENCIDO",d.minusDays(1).toString(),"4"),
+            String.join("\t","LOTE",d.toString(),"R01","RX1",d.plusDays(40).toString(),"1")
+        ));
+        guardarDiario(nuevo);
     }
     public void producto(String id,String nombre,Categoria cat,String precio,String minimo,boolean rx) throws IOException {
         registrar(true,"PRODUCTO",id,nombre,cat.name(),precio,minimo.trim(),String.valueOf(rx));
