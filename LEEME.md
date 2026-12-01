@@ -1,16 +1,37 @@
-# FarmaControl · Proyecto 4 de Programación Aplicada
+# FarmaControl · Información técnica
 
-**Proyecto Eclipse:** descomprime el ZIP. En Eclipse abre File → Import → General → Existing Projects into Workspace. Selecciona la carpeta FarmaControl y pulsa Finish. Configura un JDK 17 o posterior. Abre src → ec.ups.farma → Main.java y selecciona Run As → Java Application.
+Proyecto 4 de Programación Aplicada · Universidad Politécnica Salesiana.
 
-**Primer inicio:** crea dos claves diferentes de al menos ocho caracteres. Las cuentas se llaman admin y vendedor. Accede como admin. Para usar la demo, pulsa Cargar ejemplo con la farmacia vacía. Para empezar con datos propios, registra productos, clientes y, según el caso, lotes iniciales o compras a proveedores.
+## Requisitos y ejecución
 
-**Demostración:** con los datos de ejemplo, abre Ventas → Nueva venta. Escoge C01, G01 y 5 unidades. El comprobante V-1 indica 2 unidades de CERCANO y 3 de TARDIO, total USD 12,50. En Inventario quedan 2 unidades disponibles; las 4 vencidas siguen en Lotes. Cierra sesión e ingresa como vendedor para comprobar las restricciones.
+- Java JDK 17 o superior.
+- Proyecto Eclipse: carpeta `FarmaControl`.
+- Clase principal: `ec.ups.farma.Main`.
 
-**Datos:** carpeta FarmaControl/datos-locales dentro de la carpeta personal del usuario. Solo una instancia por carpeta. Cierra la aplicación antes de respaldar los archivos. Los datos de muestra son ficticios y se guardan como las demás operaciones. Esta versión académica usa un producto por venta, permite repartirlo entre lotes y no emite facturas fiscales. La confirmación de receta registra la revisión del operador, no verifica un documento clínico.
+El proyecto se importa en Eclipse como proyecto existente. En el primer inicio se configuran dos claves diferentes de al menos ocho caracteres para las cuentas `admin` y `vendedor`.
 
-**Git:** repositorio del equipo: https://github.com/sisaa5436-arch/FarmaControl. Para trabajar con los demás integrantes, clona este repositorio. El archivo FarmaControl.bundle conserva el historial local anterior a la publicación. El README relaciona sus identificadores con los de GitHub.
+## Datos y alcance
 
-**Pruebas:** calidad/Pruebas.java no es necesario para ejecutar la aplicación. Para repetir las pruebas en Windows, Linux o macOS con JDK 17+, desde la carpeta que contiene FarmaControl y calidad crea una carpeta vacía build y ejecuta:
-    javac -encoding UTF-8 -d build -sourcepath FarmaControl/src calidad/Pruebas.java
-    java -Djava.awt.headless=true -cp build Pruebas
-Los casos usan un directorio temporal. El plan, la matriz y los resultados se entregan aparte del proyecto Eclipse.
+Los datos se almacenan en `FarmaControl/datos-locales`, dentro de la carpeta personal del usuario. Se admite una instancia por carpeta. La aplicación debe estar cerrada antes de respaldar los archivos.
+
+Esta versión académica registra un producto por venta, permite distribuir las unidades entre varios lotes y no emite facturas fiscales. La confirmación de receta registra la revisión del operador, sin verificar documentos clínicos.
+
+## Datos de demostración
+
+La opción **Cargar ejemplo**, disponible para el administrador con el inventario vacío, incorpora datos ficticios. El escenario de venta de cinco unidades del producto G01 al cliente C01 permite verificar el orden FEFO: dos unidades del lote CERCANO y tres del lote TARDIO, con un importe de USD 12,50. Quedan dos unidades vigentes y cuatro vencidas en sus respectivos lotes.
+
+## Pruebas automatizadas
+
+Desde la raíz del repositorio, con JDK 17 o superior:
+
+```bash
+mkdir build
+javac -encoding UTF-8 -d build -sourcepath FarmaControl/src calidad/Pruebas.java
+java -Djava.awt.headless=true -cp build Pruebas
+```
+
+Las pruebas utilizan un directorio temporal independiente de los datos habituales del programa.
+
+- [Plan de pruebas](calidad/FarmaControl_Plan_de_pruebas.pdf)
+- [Resultados registrados](calidad/resultado.txt)
+- [Repositorio e historial de desarrollo](README.md)
