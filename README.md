@@ -13,7 +13,8 @@ Clona este repositorio e importa la carpeta `FarmaControl` como proyecto existen
 - [Plan de pruebas y matriz](calidad/FarmaControl_Plan_de_pruebas.pdf)
 - [Pruebas automatizadas](calidad/Pruebas.java) y [resultado de los 12 casos](calidad/resultado.txt)
 - [Registro de actividades y revisiones del equipo](calidad/Seguimiento_equipo.md)
-- [Tres informes semanales editables](calidad/avances)
+- Informe técnico de las cuatro fases: [PDF](calidad/FarmaControl_Informe_Tecnico.pdf) · [Word editable](calidad/FarmaControl_Informe_Tecnico.docx)
+- [Tres avances semanales en PDF y Word](calidad/avances)
 
 ## Historial de la base
 
