@@ -1,28 +1,40 @@
-# FarmaControl · Registro del equipo
+# FarmaControl · Registro de actividades y revisiones
 
-Esta es una propuesta de organización. El equipo acuerda nombres y fechas; las filas vacías no son evidencia de trabajo cumplido. Los commits de la base asistida están identificados como Codex. Cada estudiante usa su propia cuenta para sus cambios y conserva el vínculo al commit o PR.
+Registro de seguimiento del Proyecto 4 de Programación Aplicada.
 
-| Tarea propuesta | Responsable | Fecha acordada | Avance | Evidencia verificable |
+Las actividades de la siguiente tabla corresponden a la planificación del equipo. Los campos vacíos representan información pendiente de registrar, no actividades realizadas. Los commits de la base asistida están identificados como Codex; las contribuciones individuales se documentan mediante sus propios commits y Pull Requests.
+
+## Planificación de actividades
+
+| Actividad | Responsable | Fecha acordada | Avance | Evidencia |
 |---|---|---|---|---|
 | Contrastar el alcance del parcial con el docente y asignar las tareas | | | | |
-| Revisar login, cierre de sesión y permisos de los dos roles | | | | |
+| Revisar inicio y cierre de sesión y permisos de ambos roles | | | | |
 | Validar productos, lotes, compras, proveedores y clientes | | | | |
-| Demostrar venta FEFO, bloqueo de vencidos y alertas | | | | |
-| Probar en Eclipse, reproducir los casos y registrar incidencias | | | | |
-| Integrar cambios y preparar la sustentación de cada aporte | | | | |
+| Verificar venta FEFO, bloqueo de vencidos y alertas | | | | |
+| Ejecutar pruebas en Eclipse y registrar incidencias | | | | |
+| Integrar cambios y preparar la sustentación de los aportes | | | | |
 
-## Acuerdos y seguimiento
+## Acuerdos del equipo
+
 | Fecha | Participantes | Acuerdo o dificultad | Responsable y plazo | Evidencia o estado |
 |---|---|---|---|---|
 | | | | | |
 
 ## Revisiones de código
-| Revisión | Alcance propuesto | PR y revisor | Observación real | Corrección y verificación | Estado |
+
+| Revisión | Alcance | PR y revisor | Observación | Corrección y verificación | Estado |
 |---|---|---|---|---|---|
-| 1 | Permisos en controlador, campos obligatorios, flujo de navegación | | | | Pendiente |
-| 2 | Rotación FEFO, persistencia de ventas, límites de alertas | | | | Pendiente |
+| 1 | Permisos en controlador, campos obligatorios y navegación | | | | Pendiente |
+| 2 | Rotación FEFO, persistencia de ventas y límites de alertas | | | | Pendiente |
 
-Antes de cerrar cada revisión se debe vincular el comentario, el commit que lo atiende y la prueba repetida. Si no hubo cambios solicitados, registrar la aprobación real. El líder coordina los plazos y comunica retrasos; cada integrante prueba y explica sus propios cambios.
+Evidencia de revisión: comentarios, aprobación o correcciones vinculadas al Pull Request, commits correspondientes y resultado de las pruebas repetidas, según corresponda.
 
-## Convenciones aplicadas a la base
-Java 17, UTF-8, paquetes en minúsculas, clases en PascalCase, métodos y variables en camelCase, constantes en MAYÚSCULAS. La vista recoge las entradas; el controlador verifica la sesión y confirma la escritura; el modelo decide las reglas. Los importes usan BigDecimal y las fechas LocalDate. Al recibir la guía oficial de codificación, el equipo debe contrastar estas convenciones y registrar los ajustes.
+## Convenciones técnicas
+
+- Java 17 y codificación UTF-8.
+- Paquetes en minúsculas, clases en PascalCase, métodos y variables en camelCase, constantes en mayúsculas.
+- Arquitectura MVC: vista para entradas y presentación, controlador para sesión y coordinación de escritura, modelo para reglas de negocio.
+- Importes con `BigDecimal` y fechas con `LocalDate`.
+
+La contrastación con la guía oficial de codificación permanece pendiente de registro.
