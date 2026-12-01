@@ -6,7 +6,7 @@ Proyecto 4 de Programación Aplicada · Universidad Politécnica Salesiana.
 
 - Java JDK 17 o superior.
 - Proyecto Eclipse: carpeta `FarmaControl`.
-- Clase principal: `ec.ups.farma.Main`.
+- Clase principal: `principal.Main`.
 
 El proyecto se importa en Eclipse como proyecto existente. En el primer inicio se configuran dos claves diferentes de al menos ocho caracteres para las cuentas `admin` y `vendedor`.
 

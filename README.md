@@ -15,9 +15,19 @@ FarmaControl es una aplicación de escritorio para la gestión de inventario, co
 - Alertas de stock mínimo y caducidad.
 - Validación de datos y persistencia de operaciones.
 
+## Estructura del código
+
+| Paquete | Responsabilidad |
+|---|---|
+| `principal` | Inicio de la aplicación |
+| `modelo` | Entidades y reglas del inventario |
+| `vista` | Ventanas y formularios Swing |
+| `controlador` | Coordinación de las operaciones y permisos |
+| `datos` | Autenticación y persistencia local |
+
 ## Ejecución
 
-Proyecto Eclipse compatible con JDK 17 o superior. Clase principal: `ec.ups.farma.Main`. En el primer inicio se configuran las claves de las cuentas locales.
+Proyecto Eclipse compatible con JDK 17 o superior. Clase principal: `principal.Main`. En el primer inicio se configuran las claves de las cuentas locales.
 
 ## Documentación
 

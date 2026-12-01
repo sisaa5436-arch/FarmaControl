@@ -1,4 +1,4 @@
-package ec.ups.farma.modelo;
+package modelo;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -10,7 +10,7 @@ public final class Catalogo<T> {
 
     public void agregar(String id, T valor) {
         if (items.putIfAbsent(id, valor) != null)
-            throw new IllegalArgumentException("Código ya registrado: " + id);
+        throw new IllegalArgumentException("Código ya registrado: " + id);
     }
 
     public T buscar(String id) {
@@ -19,5 +19,7 @@ public final class Catalogo<T> {
         return valor;
     }
 
-    public List<T> listar() { return List.copyOf(items.values()); }
+    public List<T> listar() {
+        return List.copyOf(items.values());
+    }
 }
