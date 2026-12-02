@@ -146,7 +146,49 @@ public class Pruebas {
                 igual(f.clientes().size(), 2);
                 igual(f.proveedores().size(), 2);
             });
+            caso("CP13 Rechazar nombres vacíos o con espacios sin guardar cambios", () -> {
+                var productos = f.productos();
+                var clientes = f.clientes();
+                var proveedores = f.proveedores();
+                var diario = Files.readAllLines(dir.resolve("operaciones.tsv"));
+                for (String nombre : List.of("", "   ")) {
+                    rechaza(() -> f.producto("N13", nombre, Categoria.HIGIENE, "2.50", "0", false));
+                    rechaza(() -> f.persona(false, "C13", nombre));
+                    rechaza(() -> f.persona(true, "P13", nombre));
+                }
+                igual(f.productos(), productos);
+                igual(f.clientes(), clientes);
+                igual(f.proveedores(), proveedores);
+                igual(Files.readAllLines(dir.resolve("operaciones.tsv")), diario);
+            });
+            caso("CP14 Rechazar precios con más de dos decimales sin guardar cambios", () -> {
+                var productos = f.productos();
+                var lotes = f.lotes();
+                var movimientos = f.movimientos();
+                var diario = Files.readAllLines(dir.resolve("operaciones.tsv"));
+                for (String precio : List.of("1.234", "1,234", "1.000")) {
+                    rechaza(() -> f.producto("D14", "Producto de prueba", Categoria.HIGIENE, precio, "0", false));
+                }
+                rechaza(() -> f.compra("G01", "D14", "2030-07-09", "1", "P2", "0.755"));
+                igual(f.productos(), productos);
+                igual(f.lotes(), lotes);
+                igual(f.movimientos(), movimientos);
+                igual(f.stock("G01"), 6L);
+                igual(Files.readAllLines(dir.resolve("operaciones.tsv")), diario);
+            });
+            caso("CP15 Rechazar cantidades negativas sin modificar el inventario", () -> {
+                var lotes = f.lotes();
+                var movimientos = f.movimientos();
+                var diario = Files.readAllLines(dir.resolve("operaciones.tsv"));
+                rechaza(() -> f.venta("G01", "-1", "C01", false));
+                rechaza(() -> f.lote("G01", "N15", "2030-07-09", "-1"));
+                rechaza(() -> f.compra("G01", "N15", "2030-07-09", "-1", "P2", "0.75"));
+                igual(f.lotes(), lotes);
+                igual(f.movimientos(), movimientos);
+                igual(f.stock("G01"), 6L);
+                igual(Files.readAllLines(dir.resolve("operaciones.tsv")), diario);
+            });
         }
-        System.out.println("Resultado: "+aprobadas+"/12 casos aprobados.");
+        System.out.println("Resultado: "+aprobadas+"/15 casos aprobados.");
     }
 }
