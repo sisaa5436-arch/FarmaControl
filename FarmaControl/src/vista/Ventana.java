@@ -32,8 +32,8 @@ public final class Ventana extends JFrame {
         this.farmacia = farmacia;
         setIconImage(Toolkit.getDefaultToolkit().getImage(Ventana.class.getResource("/vista/img/logo.png")));
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1020, 610);
-        setMinimumSize(new Dimension(780, 480));
+        setSize(1240, 780);
+        setMinimumSize(new Dimension(1020, 640));
         setLocationRelativeTo(null);
         acceso();
     }
