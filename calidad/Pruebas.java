@@ -31,21 +31,35 @@ public class Pruebas {
         }
         throw new AssertionError("Debió rechazar la operación.");
     }
-    static JTabbedPane tabs(Component c) {
-        if (c instanceof JTabbedPane t) return t;
+    static Component buscar(Component c, String nombre) {
+        if (nombre.equals(c.getName())) return c;
         if (c instanceof Container k) for (Component h:k.getComponents()) {
-            var t = tabs(h);
+            var t = buscar(h, nombre);
             if (t != null)return t;
         }
         return null;
     }
     static void panel(Farmacia f, boolean admin) throws Exception {
         SwingUtilities.invokeAndWait(() -> {
-            var t = tabs(new PanelFarmacia(f, () -> {}));
-            igual(t.getTabCount(), admin?7:5);
-            igual(t.indexOfTab("Compras") >= 0, admin);
-            igual(t.indexOfTab("Proveedores") >= 0, admin);
-            igual(t.indexOfTab("Ventas") >= 0, true);
+            var panel = new PanelFarmacia(f, () -> {});
+            var menu = (JPanel)buscar(panel, "navegacion");
+            var contenido = (JPanel)buscar(panel, "contenido");
+            var botones = Arrays.stream(menu.getComponents()).filter(c -> c instanceof JToggleButton)
+                .map(c -> (JToggleButton)c).toList();
+            igual(botones.size(), admin?7:5);
+            igual(contenido.getComponentCount(), admin?7:5);
+            igual(buscar(menu, "menu.Compras") != null, admin);
+            igual(buscar(menu, "menu.Proveedores") != null, admin);
+            igual(buscar(menu, "menu.Ventas") != null, true);
+            igual(buscar(contenido, "pantalla.Inventario").isVisible(), true);
+            for (var boton : botones) {
+                boton.doClick(0);
+                igual(boton.isSelected(), true);
+                igual(botones.stream().filter(AbstractButton::isSelected).count(), 1L);
+                igual(Arrays.stream(contenido.getComponents()).filter(Component::isVisible).count(), 1L);
+                igual(buscar(contenido, "pantalla." + boton.getText()).isVisible(), true);
+                igual(buscar(contenido, "tabla." + boton.getText()) instanceof JTable, true);
+            }
         });
     }
     public static void main(String[] args) throws Exception {
