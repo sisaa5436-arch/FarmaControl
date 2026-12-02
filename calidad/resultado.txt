@@ -1,16 +1,16 @@
 OK | CP01 Acceso inicial y credenciales
 OK | CP02 Alta de productos y unicidad
-OK | CP03 Lote inicial y fecha inv├ílida
+OK | CP03 Lote inicial y fecha inválida
 OK | CP04 FEFO con dos lotes e importe exacto
 OK | CP05 Lote vencido y falta de stock sin cambios
-OK | CP06 Stock m├¡nimo y ventana de 30 d├¡as
+OK | CP06 Stock mínimo y ventana de 30 días
 OK | CP07 Venta con receta
 OK | CP08 Compra y proveedor
-OK | CP09 Permisos y navegaci├│n por rol
-OK | CP10 Cliente y venta el d├¡a de caducidad
+OK | CP09 Permisos y navegación por rol
+OK | CP10 Cliente y venta el día de caducidad
 OK | CP11 Rechazar cantidad cero y cliente inexistente
 OK | CP12 Reabrir y recuperar datos sin duplicar ventas
-OK | CP13 Rechazar nombres vac├¡os o con espacios sin guardar cambios
-OK | CP14 Rechazar precios con m├ís de dos decimales sin guardar cambios
+OK | CP13 Rechazar nombres vacíos o con espacios sin guardar cambios
+OK | CP14 Rechazar precios con más de dos decimales sin guardar cambios
 OK | CP15 Rechazar cantidades negativas sin modificar el inventario
 Resultado: 15/15 casos aprobados.
